@@ -1,0 +1,81 @@
+@use "../../../shared/styles/mixins" as mixins;
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+
+  @media (min-width: 640px) {
+    flex-direction: row;
+  }
+}
+
+.select {
+  @include mixins.field;
+
+  @media (min-width: 640px) {
+    max-width: 220px;
+  }
+}
+
+.submitButton {
+  @include mixins.button-primary;
+}
+
+.metrics {
+  display: grid;
+  gap: 16px;
+
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.metricCard {
+  @include mixins.card;
+  background: rgba(255, 255, 255, 0.72);
+  padding: 16px;
+}
+
+.metricLabel {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.metricValue {
+  margin: 12px 0 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.metricCaption {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.note {
+  margin: 16px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.tableWrap {
+  margin-top: 20px;
+  overflow-x: auto;
+}
+
+.table {
+  @include mixins.table;
+}
+
+.monoStrong {
+  font-family: var(--font-plex-mono), monospace;
+  font-weight: 600;
+}

@@ -1,0 +1,44 @@
+@use "../../../shared/styles/mixins" as mixins;
+
+.stack,
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.formTitle {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.fieldsGrid {
+  display: grid;
+  gap: 12px;
+
+  @media (min-width: 640px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.field {
+  @include mixins.field;
+}
+
+.primaryButton {
+  @include mixins.button-primary;
+}
+
+.secondaryButton {
+  @include mixins.button-secondary;
+}
+
+.dangerButton {
+  @include mixins.button-danger;
+}
+
+.divider {
+  height: 1px;
+  background: var(--border);
+}

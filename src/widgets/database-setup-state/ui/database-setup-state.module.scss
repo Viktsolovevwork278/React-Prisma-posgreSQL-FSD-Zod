@@ -1,0 +1,85 @@
+@use "../../../shared/styles/mixins" as mixins;
+
+.page {
+  width: min(1400px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 24px 0 48px;
+}
+
+.card {
+  @include mixins.panel;
+  padding: 24px;
+
+  @media (min-width: 640px) {
+    padding: 32px;
+  }
+}
+
+.content {
+  max-width: 48rem;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(20, 83, 45, 0.12);
+  padding: 8px 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.title {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.description,
+.note {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+.grid {
+  display: grid;
+  gap: 16px;
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.step {
+  @include mixins.card;
+  background: rgba(255, 255, 255, 0.72);
+  padding: 16px;
+}
+
+.stepLabel {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.command {
+  margin: 8px 0 0;
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 14px;
+}
+
+.logoutButton {
+  @include mixins.button-secondary;
+}

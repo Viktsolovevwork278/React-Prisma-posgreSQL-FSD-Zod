@@ -1,0 +1,48 @@
+@use "../../../shared/styles/mixins" as mixins;
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.table {
+  @include mixins.table;
+}
+
+.mono,
+.monoStrong {
+  font-family: var(--font-plex-mono), monospace;
+}
+
+.monoStrong {
+  font-weight: 600;
+}
+
+.guests {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.secondaryText {
+  color: var(--muted);
+}
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.statusSuccess {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.statusDanger {
+  background: var(--danger-soft);
+  color: var(--danger);
+}

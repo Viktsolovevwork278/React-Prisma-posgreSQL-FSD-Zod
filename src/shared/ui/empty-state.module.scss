@@ -1,0 +1,9 @@
+.root {
+  border: 1px dashed rgba(20, 83, 45, 0.22);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.52);
+  padding: 16px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+}

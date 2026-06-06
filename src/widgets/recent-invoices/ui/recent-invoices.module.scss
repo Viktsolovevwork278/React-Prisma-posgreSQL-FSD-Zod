@@ -1,0 +1,52 @@
+@use "../../../shared/styles/mixins" as mixins;
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card {
+  @include mixins.card;
+  background: rgba(255, 255, 255, 0.72);
+  padding: 16px;
+}
+
+.cardContent {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.guestName {
+  margin: 0;
+  font-weight: 600;
+}
+
+.period {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  @media (min-width: 640px) {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.total {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.openButton {
+  @include mixins.button-primary;
+}

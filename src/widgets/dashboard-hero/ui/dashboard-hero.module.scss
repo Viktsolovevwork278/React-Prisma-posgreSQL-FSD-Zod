@@ -1,0 +1,123 @@
+@use "../../../shared/styles/mixins" as mixins;
+
+.root {
+  @include mixins.panel;
+  overflow: hidden;
+  padding: 24px;
+
+  @media (min-width: 640px) {
+    padding: 32px;
+  }
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+
+  @media (min-width: 1280px) {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.content {
+  max-width: 64rem;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(20, 83, 45, 0.12);
+  padding: 8px 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+.textBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.title {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+
+  @media (min-width: 640px) {
+    font-size: 56px;
+  }
+}
+
+.description {
+  max-width: 48rem;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--muted);
+
+  @media (min-width: 640px) {
+    font-size: 16px;
+  }
+}
+
+.actions {
+  display: grid;
+  gap: 12px;
+
+  @media (min-width: 640px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.sessionCard {
+  @include mixins.card;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+}
+
+.sessionLabel {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.sessionValue {
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--primary-strong);
+}
+
+.logoutButton {
+  @include mixins.button-secondary;
+  width: 100%;
+}
+
+.primaryLink {
+  @include mixins.button-primary;
+}
+
+.secondaryLink {
+  @include mixins.button-secondary;
+}

@@ -1,0 +1,180 @@
+@use "../../../shared/styles/mixins" as mixins;
+
+.page {
+  width: min(1400px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 24px 0 48px;
+}
+
+.back {
+  margin-bottom: 24px;
+}
+
+.backLink {
+  @include mixins.button-secondary;
+}
+
+.sheet {
+  @include mixins.panel;
+  overflow: hidden;
+}
+
+.hero {
+  border-bottom: 1px solid var(--border);
+  background: var(--primary);
+  padding: 32px 24px;
+  color: #fff;
+
+  @media (min-width: 640px) {
+    padding: 32px;
+  }
+}
+
+.heroLabel {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.heroInner {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+
+  @media (min-width: 640px) {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.heroTitle {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.heroDescription {
+  max-width: 42rem;
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.heroDate {
+  margin: 0;
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.content {
+  display: grid;
+  gap: 24px;
+  padding: 24px;
+
+  @media (min-width: 640px) {
+    padding: 32px;
+  }
+
+  @media (min-width: 1024px) {
+    grid-template-columns: 1.25fr 0.95fr;
+  }
+}
+
+.infoColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.infoCard,
+.summaryCard {
+  @include mixins.card;
+  background: rgba(255, 255, 255, 0.8);
+  padding: 20px;
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.details p {
+  margin: 0;
+}
+
+.detailLabel,
+.valueStrong,
+.totalLabel {
+  font-weight: 600;
+}
+
+.summaryContent {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.formulaCard {
+  border-radius: var(--radius);
+  background: var(--primary-soft);
+  padding: 16px;
+}
+
+.formulaLabel {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.formulaText {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.summaryRows {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.summaryRow,
+.totalRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.divider {
+  height: 1px;
+  background: var(--border);
+}
+
+.totalValue {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--primary-strong);
+}

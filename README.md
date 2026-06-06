@@ -1,36 +1,97 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# АСУ «Гостиница»
 
-## Getting Started
+Курсовой проект для администратора гостиницы на `Next.js`, `PostgreSQL` и `Prisma`.
 
-First, run the development server:
+Система хранит:
+- номера гостиницы;
+- клиентов и их проживания;
+- сотрудников и расписание уборки;
+- автоматические счета;
+- квартальные отчеты.
+
+## Что реализовано
+
+- просмотр состояния номерного фонда;
+- поиск клиентов по номеру;
+- поиск клиентов по городу прибытия;
+- определение сотрудника, который убирает номер клиента в выбранный день недели;
+- подсчет свободных номеров и свободных мест;
+- заселение и выселение клиентов;
+- прием на работу и увольнение сотрудников;
+- изменение расписания уборки;
+- автоматическое формирование счета;
+- квартальный отчет по текущему году.
+
+## Стек
+
+- `Next.js 16`
+- `React 19`
+- `PostgreSQL`
+- `Prisma`
+- `Tailwind CSS 4`
+- `TypeScript`
+
+## Запуск проекта
+
+### 1. Установить зависимости
+
+```bash
+npm install
+```
+
+### 2. Поднять локальную PostgreSQL-среду через Prisma Dev
+
+```bash
+npm run db:server
+```
+
+### 3. Применить схему к базе
+
+```bash
+npm run db:push
+```
+
+### 4. Загрузить тестовые данные
+
+```bash
+npm run db:seed
+```
+
+### 5. Запустить приложение
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Приложение будет доступно по адресу `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Миграции
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+В проекте уже сохранена SQL-миграция:
 
-## Learn More
+- `prisma/migrations/20260421123000_init/migration.sql`
 
-To learn more about Next.js, take a look at the following resources:
+В локальной среде `Prisma Dev` команда `prisma migrate dev` работала нестабильно из-за особенностей соединения, поэтому для запуска проекта используется безопасная схема:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. `db:push` для синхронизации структуры БД;
+2. сохраненная SQL-миграция как артефакт проектирования;
+3. `db:seed` для заполнения тестовыми данными.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Полезные команды
 
-## Deploy on Vercel
+```bash
+npm run dev
+npm run build
+npm run lint
+npx tsc --noEmit
+npm run db:studio
+npm run db:stop
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Документация
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Дополнительные материалы лежат в папке `docs`:
+
+- `docs/project-description.md` — простое описание проекта;
+- `docs/defense-cheatsheet.md` — шпаргалка для защиты;
+- `docs/coursework-structure.md` — структура текстовой части в Word.

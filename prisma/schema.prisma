@@ -1,0 +1,98 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum RoomType {
+  SINGLE
+  DOUBLE
+  TRIPLE
+}
+
+enum Weekday {
+  MONDAY
+  TUESDAY
+  WEDNESDAY
+  THURSDAY
+  FRIDAY
+  SATURDAY
+  SUNDAY
+}
+
+model Room {
+  id            Int      @id @default(autoincrement())
+  number        String   @unique
+  floor         Int
+  type          RoomType
+  capacity      Int
+  pricePerNight Decimal  @db.Decimal(10, 2)
+  phone         String
+  stays         Stay[]
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([floor])
+}
+
+model Guest {
+  id             Int      @id @default(autoincrement())
+  passportNumber String   @unique
+  lastName       String
+  firstName      String
+  middleName     String?
+  city           String
+  stays          Stay[]
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([city])
+  @@index([lastName, firstName])
+}
+
+model Stay {
+  id           Int       @id @default(autoincrement())
+  guestId      Int
+  roomId       Int
+  checkInDate  DateTime  @db.Date
+  checkOutDate DateTime? @db.Date
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  guest        Guest     @relation(fields: [guestId], references: [id], onDelete: Cascade)
+  room         Room      @relation(fields: [roomId], references: [id], onDelete: Restrict)
+
+  @@index([guestId, checkInDate])
+  @@index([roomId, checkInDate, checkOutDate])
+}
+
+model Employee {
+  id         Int                @id @default(autoincrement())
+  lastName   String
+  firstName  String
+  middleName String?
+  isActive   Boolean            @default(true)
+  hiredAt    DateTime           @default(now()) @db.Date
+  firedAt    DateTime?          @db.Date
+  schedules  CleaningSchedule[]
+  createdAt  DateTime           @default(now())
+  updatedAt  DateTime           @updatedAt
+
+  @@index([isActive])
+  @@index([lastName, firstName])
+}
+
+model CleaningSchedule {
+  id         Int      @id @default(autoincrement())
+  employeeId Int
+  floor      Int
+  weekday    Weekday
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  employee   Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+
+  @@unique([floor, weekday])
+  @@index([employeeId])
+}

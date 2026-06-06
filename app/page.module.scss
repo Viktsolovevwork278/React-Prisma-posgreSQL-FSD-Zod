@@ -1,0 +1,100 @@
+@use "../src/shared/styles/mixins" as mixins;
+
+.page {
+  width: min(1400px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 24px 0 48px;
+}
+
+.layout {
+  display: grid;
+  gap: 24px;
+  margin-top: 24px;
+  min-width: 0;
+}
+
+.content,
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+@media (min-width: 1280px) {
+  .layout {
+    grid-template-columns: 1.65fr 1fr;
+  }
+}
+
+.userPage {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 24px 0;
+}
+
+.userPanel {
+  @include mixins.panel;
+  width: min(100%, 420px);
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 28px;
+  text-align: center;
+}
+
+.userLabel {
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.userValue {
+  margin: 0;
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.callButton {
+  @include mixins.button-primary;
+  width: 100%;
+  margin-top: 8px;
+  text-decoration: none;
+}
+
+.userLogoutForm {
+  width: 100%;
+}
+
+.userLogoutButton {
+  @include mixins.button-secondary;
+  width: 100%;
+}
+
+@media (max-width: 720px) {
+  .page {
+    width: min(100% - 20px, 1400px);
+    padding: 12px 0 28px;
+  }
+
+  .layout,
+  .content,
+  .sidebar {
+    gap: 16px;
+  }
+
+  .layout {
+    margin-top: 16px;
+  }
+
+  .userPage {
+    padding: 20px 0;
+  }
+
+  .userPanel {
+    padding: 22px;
+  }
+}

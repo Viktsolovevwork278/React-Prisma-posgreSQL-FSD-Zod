@@ -1,0 +1,89 @@
+@use "../../../shared/styles/mixins" as mixins;
+
+.formsGrid,
+.resultsGrid {
+  display: grid;
+  gap: 16px;
+}
+
+.formsGrid {
+  @media (min-width: 1280px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.resultsGrid {
+  margin-top: 20px;
+
+  @media (min-width: 1280px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.formCard,
+.resultCard {
+  @include mixins.card;
+  background: rgba(255, 255, 255, 0.72);
+  padding: 16px;
+}
+
+.formCard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fieldLabel {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.field {
+  @include mixins.field;
+}
+
+.primaryButton {
+  @include mixins.button-primary;
+  width: 100%;
+}
+
+.resultTitle {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.resultBody {
+  margin-top: 12px;
+}
+
+.resultList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.resultItem,
+.lookupBlock {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.lookupBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.primaryText {
+  font-weight: 600;
+}
+
+.secondaryText {
+  color: var(--muted);
+}
